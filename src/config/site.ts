@@ -131,6 +131,9 @@ export const siteConfig = {
         en: "Complete brand identity for a local Jakarta cafe",
       } as Bilingual,
       color: "#6FC3EE",
+      // Opsional: tambahkan URL gambar untuk mengganti avatar huruf dan background warna
+      // logo: "/portfolio/sari-rasa-logo.png",
+      // banner: "/portfolio/sari-rasa-banner.jpg",
     },
     {
       id: 2,
@@ -142,6 +145,8 @@ export const siteConfig = {
         en: "Packaging design for local fashion product",
       } as Bilingual,
       color: "#4A90D9",
+      // logo: "/portfolio/nusa-apparel-logo.png",
+      // banner: "/portfolio/nusa-apparel-banner.jpg",
     },
     {
       id: 3,
@@ -153,6 +158,8 @@ export const siteConfig = {
         en: "Logo and brand guidelines for an education institution",
       } as Bilingual,
       color: "#2C7BE5",
+      // logo: "/portfolio/cendekia-logo.png",
+      // banner: "/portfolio/cendekia-banner.jpg",
     },
     {
       id: 4,
@@ -164,6 +171,8 @@ export const siteConfig = {
         en: "Social media design for a culinary brand",
       } as Bilingual,
       color: "#56B4E9",
+      // logo: "/portfolio/bumbu-logo.png",
+      // banner: "/portfolio/bumbu-banner.jpg",
     },
     {
       id: 5,
@@ -175,6 +184,8 @@ export const siteConfig = {
         en: "Rebranding for a national manufacturing company",
       } as Bilingual,
       color: "#3498DB",
+      // logo: "/portfolio/maju-bersama-logo.png",
+      // banner: "/portfolio/maju-bersama-banner.jpg",
     },
     {
       id: 6,
@@ -186,6 +197,8 @@ export const siteConfig = {
         en: "Marketing material design for herbal products",
       } as Bilingual,
       color: "#1A6FAD",
+      // logo: "/portfolio/herbal-natura-logo.png",
+      // banner: "/portfolio/herbal-natura-banner.jpg",
     },
   ],
 

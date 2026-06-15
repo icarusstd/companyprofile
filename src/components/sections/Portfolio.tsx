@@ -84,57 +84,85 @@ export function Portfolio() {
           animate={inView ? "visible" : "hidden"}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {filtered.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={itemVariants}
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className="group relative rounded-2xl overflow-hidden bg-white dark:bg-[#1A2E42] border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-xl hover:shadow-[#6FC3EE]/10 transition-shadow cursor-pointer"
-              data-testid={`card-portfolio-${project.id}`}
-            >
-              {/* Visual placeholder */}
-              <div
-                className="h-52 relative overflow-hidden"
-                style={{ background: `linear-gradient(135deg, ${project.color}22, ${project.color}55)` }}
-              >
-                {/* Abstract shapes */}
-                <div
-                  className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-30"
-                  style={{ background: project.color }}
-                />
-                <div
-                  className="absolute left-6 bottom-6 w-20 h-20 rounded-2xl opacity-20"
-                  style={{ background: project.color, transform: "rotate(15deg)" }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-lg"
-                    style={{ background: project.color }}
-                  >
-                    {project.title.charAt(0)}
-                  </div>
-                </div>
-                {/* Overlay on hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <p className="text-white text-sm font-medium">{t(project.description)}</p>
-                </div>
-              </div>
+          {filtered.map((project) => {
+            const hasBanner = "banner" in project && typeof project.banner === "string" && project.banner;
+            const hasLogo = "logo" in project && typeof project.logo === "string" && project.logo;
 
-              {/* Info */}
-              <div className="p-5">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">
-                      {project.title}
-                    </h3>
-                    <span className="text-xs font-semibold text-[#6FC3EE] bg-[#6FC3EE]/10 px-2.5 py-0.5 rounded-full">
-                      {t(project.category)}
-                    </span>
+            return (
+              <motion.div
+                key={project.id}
+                variants={itemVariants}
+                whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                className="group relative rounded-2xl overflow-hidden bg-white dark:bg-[#1A2E42] border border-gray-100 dark:border-gray-700/50 shadow-sm hover:shadow-xl hover:shadow-[#6FC3EE]/10 transition-shadow cursor-pointer"
+                data-testid={`card-portfolio-${project.id}`}
+              >
+                {/* Banner area */}
+                <div className="h-52 relative overflow-hidden">
+                  {hasBanner ? (
+                    <img
+                      src={project.banner as string}
+                      alt={`${project.title} banner`}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  ) : (
+                    <>
+                      <div
+                        className="absolute inset-0"
+                        style={{ background: `linear-gradient(135deg, ${project.color}22, ${project.color}55)` }}
+                      />
+                      <div
+                        className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-30"
+                        style={{ background: project.color }}
+                      />
+                      <div
+                        className="absolute left-6 bottom-6 w-20 h-20 rounded-2xl opacity-20"
+                        style={{ background: project.color, transform: "rotate(15deg)" }}
+                      />
+                    </>
+                  )}
+
+                  {/* Logo / Avatar */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    {hasLogo ? (
+                      <div className="w-16 h-16 rounded-full overflow-hidden shadow-lg border-2 border-white/60 bg-white">
+                        <img
+                          src={project.logo as string}
+                          alt={`${project.title} logo`}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-lg"
+                        style={{ background: project.color }}
+                      >
+                        {project.title.charAt(0)}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p className="text-white text-sm font-medium">{t(project.description)}</p>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+
+                {/* Info */}
+                <div className="p-5">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">
+                        {project.title}
+                      </h3>
+                      <span className="text-xs font-semibold text-[#6FC3EE] bg-[#6FC3EE]/10 px-2.5 py-0.5 rounded-full">
+                        {t(project.category)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>
