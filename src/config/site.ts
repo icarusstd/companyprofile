@@ -246,6 +246,8 @@ export const siteConfig = {
       role: { id: "Creative Director", en: "Creative Director" } as Bilingual,
       initials: "AP",
       color: "#6FC3EE",
+      // Opsional: tambahkan path foto untuk mengganti avatar inisial
+      // photo: "/team/arya-pratama.jpg",
     },
     {
       id: 2,
@@ -256,6 +258,7 @@ export const siteConfig = {
       } as Bilingual,
       initials: "SM",
       color: "#4A90D9",
+      // photo: "/team/sinta-maharani.jpg",
     },
     {
       id: 3,
@@ -266,6 +269,7 @@ export const siteConfig = {
       } as Bilingual,
       initials: "RW",
       color: "#2C7BE5",
+      // photo: "/team/reza-wirawan.jpg",
     },
     {
       id: 4,
@@ -276,6 +280,7 @@ export const siteConfig = {
       } as Bilingual,
       initials: "NK",
       color: "#56B4E9",
+      // photo: "/team/nadia-kusuma.jpg",
     },
   ],
 

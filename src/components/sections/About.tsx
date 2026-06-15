@@ -106,24 +106,37 @@ export function About() {
             {t({ id: "Tim Kami", en: "Our Team" })}
           </motion.h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {siteConfig.team.map((member) => (
-              <motion.div
-                key={member.id}
-                variants={itemVariants}
-                whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                className="text-center group"
-                data-testid={`card-team-${member.id}`}
-              >
-                <div
-                  className="w-20 h-20 rounded-2xl mx-auto mb-4 flex items-center justify-center text-white text-2xl font-extrabold shadow-md group-hover:scale-105 transition-transform"
-                  style={{ background: `linear-gradient(135deg, ${member.color}, ${member.color}99)` }}
+            {siteConfig.team.map((member) => {
+              const hasPhoto = "photo" in member && typeof member.photo === "string" && member.photo;
+              return (
+                <motion.div
+                  key={member.id}
+                  variants={itemVariants}
+                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                  className="text-center group"
+                  data-testid={`card-team-${member.id}`}
                 >
-                  {member.initials}
-                </div>
-                <h4 className="font-bold text-gray-900 dark:text-white text-sm">{member.name}</h4>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{t(member.role)}</p>
-              </motion.div>
-            ))}
+                  <div
+                    className="w-20 h-20 rounded-2xl mx-auto mb-4 overflow-hidden shadow-md group-hover:scale-105 transition-transform"
+                    style={!hasPhoto ? { background: `linear-gradient(135deg, ${member.color}, ${member.color}99)` } : {}}
+                  >
+                    {hasPhoto ? (
+                      <img
+                        src={member.photo as string}
+                        alt={member.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-white text-2xl font-extrabold">
+                        {member.initials}
+                      </div>
+                    )}
+                  </div>
+                  <h4 className="font-bold text-gray-900 dark:text-white text-sm">{member.name}</h4>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{t(member.role)}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
       </div>
