@@ -38,6 +38,7 @@ export const siteConfig = {
     home: { id: "Beranda", en: "Home" } as Bilingual,
     services: { id: "Layanan", en: "Services" } as Bilingual,
     portfolio: { id: "Portofolio", en: "Portfolio" } as Bilingual,
+    pricing: { id: "Harga", en: "Pricing" } as Bilingual,
     about: { id: "Tentang Kami", en: "About Us" } as Bilingual,
     contact: { id: "Kontak", en: "Contact" } as Bilingual,
     ctaButton: { id: "Mulai Proyek", en: "Start a Project" } as Bilingual,

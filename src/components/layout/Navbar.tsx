@@ -30,6 +30,7 @@ export function Navbar() {
     { key: "home", section: "hero" },
     { key: "services", section: "services" },
     { key: "portfolio", section: "portfolio" },
+    { key: "pricing", section: "pricing" },
     { key: "about", section: "about" },
     { key: "contact", section: "contact" },
   ] as const;

@@ -6,6 +6,9 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/index";
+import BrandStarter from "@/pages/harga/brand-starter";
+import WebsitePerusahaan from "@/pages/harga/website-perusahaan";
+import CreativeDesign from "@/pages/harga/creative-design";
 
 const queryClient = new QueryClient();
 
@@ -13,6 +16,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/harga/brand-starter" component={BrandStarter} />
+      <Route path="/harga/website-perusahaan" component={WebsitePerusahaan} />
+      <Route path="/harga/creative-design" component={CreativeDesign} />
       <Route component={NotFound} />
     </Switch>
   );
