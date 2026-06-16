@@ -1,23 +1,55 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import emailjs from "@emailjs/browser";
 import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
 
 export function Contact() {
   const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: "", whatsapp: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    setError(null);
+
+    const waMessage = `Halo Icarus Studio! 👋\n\nSaya ${form.name} ingin konsultasi proyek.\n\n📧 Email: ${form.email}\n📱 WhatsApp: ${form.whatsapp || "-"}\n\n💬 Pesan:\n${form.message}`;
+    const waUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(waMessage)}`;
+
+    try {
+      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            from_name: form.name,
+            from_email: form.email,
+            whatsapp: form.whatsapp || "-",
+            message: form.message,
+            to_email: siteConfig.email,
+            reply_to: form.email,
+          },
+          EMAILJS_PUBLIC_KEY
+        );
+      }
+      window.open(waUrl, "_blank");
       setSubmitted(true);
-    }, 1200);
+    } catch {
+      window.open(waUrl, "_blank");
+      setError(t({ id: "Email gagal terkirim, tapi pesan sudah dikirim ke WhatsApp.", en: "Email failed, but your message was sent via WhatsApp." }));
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const labels = siteConfig.contactSection.formLabels;
@@ -120,15 +152,19 @@ export function Contact() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="h-full min-h-[300px] flex flex-col items-center justify-center text-center py-8"
               >
-                <div className="w-16 h-16 rounded-full bg-[#6FC3EE]/15 flex items-center justify-center mb-5">
-                  <CheckCircle2 className="w-8 h-8 text-[#6FC3EE]" />
+                <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-5 ${error ? "bg-orange-100" : "bg-[#6FC3EE]/15"}`}>
+                  {error ? <AlertCircle className="w-8 h-8 text-orange-500" /> : <CheckCircle2 className="w-8 h-8 text-[#6FC3EE]" />}
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                   {t(labels.successTitle)}
                 </h3>
-                <p className="text-gray-500 dark:text-gray-400">{t(labels.successMessage)}</p>
+                {error ? (
+                  <p className="text-orange-500 text-sm">{error}</p>
+                ) : (
+                  <p className="text-gray-500 dark:text-gray-400">{t(labels.successMessage)}</p>
+                )}
                 <button
-                  onClick={() => { setSubmitted(false); setForm({ name: "", email: "", whatsapp: "", message: "" }); }}
+                  onClick={() => { setSubmitted(false); setError(null); setForm({ name: "", email: "", whatsapp: "", message: "" }); }}
                   className="mt-6 text-sm text-[#6FC3EE] hover:underline"
                 >
                   {t({ id: "Kirim pesan lain", en: "Send another message" })}

@@ -25,9 +25,9 @@ export const siteConfig = {
   } as Bilingual,
 
   // ---- KONTAK ----
-  whatsapp: "6281234567890",
-  email: "hello@icarusstudio.id",
-  phone: "+62 812 3456 7890",
+  whatsapp: "6282136785672",
+  email: "icaruscreativedigital@gmail.com",
+  phone: "+62 821 3678 5672",
   address: {
     id: "Jakarta, Indonesia",
     en: "Jakarta, Indonesia",
