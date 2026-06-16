@@ -209,8 +209,8 @@ export const siteConfig = {
       en: "We are a passionate creative team dedicated to helping Indonesian brands compete at a global level.",
     } as Bilingual,
     story: {
-      id: "Icarus Studio lahir dari keyakinan bahwa setiap brand Indonesia berhak tampil dengan desain kelas dunia. Didirikan pada 2021, kami telah membantu puluhan bisnis dari berbagai industri membangun identitas visual yang kuat dan berkesan. Nama Icarus bukan tentang jatuh — melainkan tentang keberanian untuk terbang tinggi dan mengejar ambisi terbesar.",
-      en: "Icarus Studio was born from the belief that every Indonesian brand deserves world-class design. Founded in 2021, we have helped dozens of businesses across industries build strong and memorable visual identities. The name Icarus isn't about falling — it's about the courage to fly high and chase your greatest ambitions.",
+      id: "Icarus Studio lahir dari keyakinan bahwa setiap brand Indonesia berhak tampil dengan desain kelas dunia. Didirikan pada 2023, kami telah membantu puluhan bisnis dari berbagai industri membangun identitas visual yang kuat dan berkesan. Nama Icarus bukan tentang jatuh — melainkan tentang keberanian untuk terbang tinggi dan mengejar ambisi terbesar.",
+      en: "Icarus Studio was born from the belief that every Indonesian brand deserves world-class design. Founded in 2023, we have helped dozens of businesses across industries build strong and memorable visual identities. The name Icarus isn't about falling — it's about the courage to fly high and chase your greatest ambitions.",
     } as Bilingual,
     mission: {
       title: { id: "Misi Kami", en: "Our Mission" } as Bilingual,
@@ -292,7 +292,10 @@ export const siteConfig = {
     } as Bilingual,
     formLabels: {
       name: { id: "Nama Lengkap", en: "Full Name" } as Bilingual,
-      namePlaceholder: { id: "Masukkan nama Anda", en: "Enter your name" } as Bilingual,
+      namePlaceholder: {
+        id: "Masukkan nama Anda",
+        en: "Enter your name",
+      } as Bilingual,
       email: { id: "Email", en: "Email" } as Bilingual,
       emailPlaceholder: {
         id: "Masukkan email Anda",
