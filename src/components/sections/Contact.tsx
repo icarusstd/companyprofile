@@ -22,7 +22,7 @@ export function Contact() {
     setSubmitting(true);
     setError(null);
 
-    const waMessage = `Halo Icarus Studio! 👋\n\nSaya ${form.name} ingin konsultasi proyek.\n\n📧 Email: ${form.email}\n📱 WhatsApp: ${form.whatsapp || "-"}\n\n💬 Pesan:\n${form.message}`;
+    const waMessage = `Halo Icarus Studio!\n\nSaya ${form.name} ingin konsultasi proyek.\n\nEmail: ${form.email}\nWhatsApp: ${form.whatsapp || "-"}\n\nPesan:\n${form.message}`;
     const waUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(waMessage)}`;
 
     try {
