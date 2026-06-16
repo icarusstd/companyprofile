@@ -9,6 +9,7 @@ import Home from "@/pages/index";
 import BrandStarter from "@/pages/harga/brand-starter";
 import WebsitePerusahaan from "@/pages/harga/website-perusahaan";
 import CreativeDesign from "@/pages/harga/creative-design";
+import BrandWebsite from "@/pages/harga/brand-website";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/harga/brand-starter" component={BrandStarter} />
       <Route path="/harga/website-perusahaan" component={WebsitePerusahaan} />
       <Route path="/harga/creative-design" component={CreativeDesign} />
+      <Route path="/harga/brand-website" component={BrandWebsite} />
       <Route component={NotFound} />
     </Switch>
   );

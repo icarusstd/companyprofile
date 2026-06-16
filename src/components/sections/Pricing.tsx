@@ -39,8 +39,8 @@ const packages = [
     price: 4900000,
     description: "Untuk bisnis yang ingin memiliki brand dan website profesional dalam satu paket.",
     popular: true,
-    hasDetail: false,
-    cta: "Mulai Sekarang",
+    hasDetail: true,
+    cta: "Lihat Paket",
     highlights: ["Semua di Brand Starter", "Semua di Website Perusahaan", "5 Feed + 5 Story Templates", "Estimasi 7–14 Hari Kerja"],
   },
   {
@@ -142,26 +142,18 @@ export function Pricing() {
                 </ul>
               </div>
 
-              {pkg.popular ? (
-                <a
-                  href={waBrandWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-200 bg-white text-[#6FC3EE] hover:bg-white/90"
-                >
-                  <Star className="w-4 h-4" />
-                  {pkg.cta}
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              ) : (
-                <button
-                  onClick={() => pkg.hasDetail && navigate(`/harga/${pkg.id}`)}
-                  className="w-full py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-200 bg-[#6FC3EE]/10 text-[#6FC3EE] hover:bg-[#6FC3EE] hover:text-white border border-[#6FC3EE]/30 hover:border-[#6FC3EE]"
-                >
-                  {pkg.cta}
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              )}
+              <button
+                onClick={() => pkg.hasDetail && navigate(`/harga/${pkg.id}`)}
+                className={`w-full py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-200 ${
+                  pkg.popular
+                    ? "bg-white text-[#6FC3EE] hover:bg-white/90"
+                    : "bg-[#6FC3EE]/10 text-[#6FC3EE] hover:bg-[#6FC3EE] hover:text-white border border-[#6FC3EE]/30 hover:border-[#6FC3EE]"
+                }`}
+              >
+                {pkg.popular && <Star className="w-4 h-4" />}
+                {pkg.cta}
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </motion.div>
           ))}
         </div>
