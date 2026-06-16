@@ -43,9 +43,15 @@ export function Contact() {
       }
       window.open(waUrl, "_blank");
       setSubmitted(true);
-    } catch {
+    } catch (err: unknown) {
+      console.error("EmailJS error:", err);
+      const msg = err && typeof err === "object" && "text" in err
+        ? String((err as { text: unknown }).text)
+        : err instanceof Error
+        ? err.message
+        : JSON.stringify(err);
       window.open(waUrl, "_blank");
-      setError(t({ id: "Email gagal terkirim, tapi pesan sudah dikirim ke WhatsApp.", en: "Email failed, but your message was sent via WhatsApp." }));
+      setError(`EmailJS: ${msg}`);
       setSubmitted(true);
     } finally {
       setSubmitting(false);
