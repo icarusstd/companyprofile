@@ -43,6 +43,7 @@ export function Navbar() {
     { key: "orderFlow", section: "order-flow" },
     { key: "portfolio", section: "portfolio" },
     { key: "pricing", section: "pricing" },
+    { key: "testimonials", section: "testimonials" },
     { key: "about", section: "about" },
     { key: "contact", section: "contact" },
   ] as const;

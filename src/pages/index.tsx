@@ -6,6 +6,7 @@ import { OrderFlow } from "@/components/sections/OrderFlow";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { About } from "@/components/sections/About";
 import { Pricing } from "@/components/sections/Pricing";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <OrderFlow />
         <Portfolio />
         <Pricing />
+        <Testimonials />
         <About />
         <Contact />
       </main>

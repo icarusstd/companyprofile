@@ -40,10 +40,100 @@ export const siteConfig = {
     orderFlow: { id: "Alur Pemesanan", en: "Order Flow" } as Bilingual,
     portfolio: { id: "Portofolio", en: "Portfolio" } as Bilingual,
     pricing: { id: "Harga", en: "Pricing" } as Bilingual,
+    testimonials: { id: "Testimoni", en: "Testimonials" } as Bilingual,
     about: { id: "Tentang Kami", en: "About Us" } as Bilingual,
     contact: { id: "Kontak", en: "Contact" } as Bilingual,
     ctaButton: { id: "Mulai Proyek", en: "Start a Project" } as Bilingual,
   },
+
+  // ---- TESTIMONI ----
+  testimonialsSection: {
+    title: { id: "Testimoni Klien", en: "Client Testimonials" } as Bilingual,
+    subtitle: {
+      id: "Apa yang klien kami katakan tentang pengalaman bekerja bersama Icarus Studio.",
+      en: "What our clients say about their experience working with Icarus Studio.",
+    } as Bilingual,
+  },
+  testimonials: [
+    {
+      id: 1,
+      name: "Rina Kusuma",
+      role: { id: "Pemilik Kopi Tuku", en: "Owner of Kopi Tuku" } as Bilingual,
+      avatar: "RK",
+      rating: 5,
+      content: {
+        id: "Icarus Studio benar-benar memahami visi brand kami. Logo dan identitas visual yang mereka buat langsung mencerminkan jiwa kedai kopi kami — hangat, lokal, dan berkarakter. Hasilnya melebihi ekspektasi!",
+        en: "Icarus Studio truly understood our brand vision. The logo and visual identity they created perfectly reflects the soul of our coffee shop — warm, local, and full of character. The results exceeded our expectations!",
+      } as Bilingual,
+      service: { id: "Branding & Logo Design", en: "Branding & Logo Design" } as Bilingual,
+      color: "#6FC3EE",
+    },
+    {
+      id: 2,
+      name: "Andika Pratama",
+      role: { id: "Marketing Manager, The Phoenix Hotel", en: "Marketing Manager, The Phoenix Hotel" } as Bilingual,
+      avatar: "AP",
+      rating: 5,
+      content: {
+        id: "Desain material pemasaran dari Icarus Studio sangat profesional dan konsisten dengan standar hotel bintang lima kami. Tim mereka responsif, kreatif, dan selalu tepat waktu dalam setiap revisi.",
+        en: "The marketing material designs from Icarus Studio are very professional and consistent with our five-star hotel standards. Their team is responsive, creative, and always on time with every revision.",
+      } as Bilingual,
+      service: { id: "Creative Design", en: "Creative Design" } as Bilingual,
+      color: "#A78BFA",
+    },
+    {
+      id: 3,
+      name: "dr. Sarah Natasha",
+      role: { id: "Founder, Natasha Clinic", en: "Founder, Natasha Clinic" } as Bilingual,
+      avatar: "SN",
+      rating: 5,
+      content: {
+        id: "Brand identity klinik kami sekarang terlihat jauh lebih premium dan dipercaya. Banyak pasien baru yang bilang mereka tertarik karena tampilannya yang mewah dan profesional. Terima kasih Icarus Studio!",
+        en: "Our clinic's brand identity now looks far more premium and trustworthy. Many new patients say they were attracted by the luxurious and professional appearance. Thank you Icarus Studio!",
+      } as Bilingual,
+      service: { id: "Brand Identity", en: "Brand Identity" } as Bilingual,
+      color: "#34D399",
+    },
+    {
+      id: 4,
+      name: "Chef Bambang",
+      role: { id: "Owner, Kayu Sutera Restaurant", en: "Owner, Kayu Sutera Restaurant" } as Bilingual,
+      avatar: "CB",
+      rating: 5,
+      content: {
+        id: "Website restoran kami kini tampil elegan dan mudah digunakan. Reservasi online meningkat drastis sejak website baru diluncurkan. Icarus Studio tahu cara menerjemahkan estetika restoran ke dalam dunia digital.",
+        en: "Our restaurant website now looks elegant and easy to use. Online reservations increased dramatically since the new website launched. Icarus Studio knows how to translate restaurant aesthetics into the digital world.",
+      } as Bilingual,
+      service: { id: "Website Design & Development", en: "Website Design & Development" } as Bilingual,
+      color: "#F59E0B",
+    },
+    {
+      id: 5,
+      name: "Budi Santoso",
+      role: { id: "CEO, Troy Company", en: "CEO, Troy Company" } as Bilingual,
+      avatar: "BS",
+      rating: 5,
+      content: {
+        id: "Proses kerja Icarus Studio sangat terstruktur dan transparan. Dari diskusi awal hingga serah terima, semua berjalan lancar. Paket Branding & Website mereka benar-benar worth it untuk bisnis kami.",
+        en: "Icarus Studio's work process is very structured and transparent. From initial discussion to handover, everything went smoothly. Their Branding & Website package is truly worth it for our business.",
+      } as Bilingual,
+      service: { id: "Branding & Website", en: "Branding & Website" } as Bilingual,
+      color: "#6FC3EE",
+    },
+    {
+      id: 6,
+      name: "Mega Wulandari",
+      role: { id: "Brand Manager, Startup Lokal", en: "Brand Manager, Local Startup" } as Bilingual,
+      avatar: "MW",
+      rating: 5,
+      content: {
+        id: "Kami startup baru yang butuh branding kuat dengan budget terbatas. Icarus Studio memberikan solusi yang tepat — desain profesional, komunikasi lancar, dan hasil yang kami banggakan ke investor.",
+        en: "We're a new startup that needed strong branding on a limited budget. Icarus Studio provided the right solution — professional design, smooth communication, and results we're proud to show investors.",
+      } as Bilingual,
+      service: { id: "Branding", en: "Branding" } as Bilingual,
+      color: "#A78BFA",
+    },
+  ],
 
   // ---- ALUR PEMESANAN ----
   orderFlowSection: {
