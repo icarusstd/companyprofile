@@ -504,44 +504,23 @@ export const siteConfig = {
     {
       id: 1,
       name: "Arya Pratama",
-      role: { id: "Creative Director", en: "Creative Director" } as Bilingual,
+      role: { id: "Graphic Designer", en: "Graphic Designer" } as Bilingual,
       initials: "AP",
       color: "#6FC3EE",
-      // Opsional: tambahkan path foto untuk mengganti avatar inisial
-      // photo: "/team/arya-pratama.jpg",
     },
     {
       id: 2,
-      name: "Sinta Maharani",
-      role: {
-        id: "Brand Designer",
-        en: "Brand Designer",
-      } as Bilingual,
-      initials: "SM",
+      name: "Nadia Kusuma",
+      role: { id: "Marketing", en: "Marketing" } as Bilingual,
+      initials: "NK",
       color: "#4A90D9",
-      // photo: "/team/sinta-maharani.jpg",
     },
     {
       id: 3,
-      name: "Reza Wirawan",
-      role: {
-        id: "Visual Designer",
-        en: "Visual Designer",
-      } as Bilingual,
-      initials: "RW",
+      name: "Olivia Putri",
+      role: { id: "Customer Service", en: "Customer Service" } as Bilingual,
+      initials: "OP",
       color: "#2C7BE5",
-      // photo: "/team/reza-wirawan.jpg",
-    },
-    {
-      id: 4,
-      name: "Nadia Kusuma",
-      role: {
-        id: "Project Manager",
-        en: "Project Manager",
-      } as Bilingual,
-      initials: "NK",
-      color: "#56B4E9",
-      // photo: "/team/nadia-kusuma.jpg",
     },
   ],
 
