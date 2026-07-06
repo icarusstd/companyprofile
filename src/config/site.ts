@@ -471,8 +471,8 @@ export const siteConfig = {
       en: "We are a passionate creative team dedicated to helping Indonesian brands compete at a global level.",
     } as Bilingual,
     story: {
-      id: "Icarus Studio lahir dari keyakinan bahwa setiap brand Indonesia berhak tampil dengan desain kelas dunia. Didirikan pada 2023, kami telah membantu puluhan bisnis dari berbagai industri membangun identitas visual yang kuat dan berkesan. Nama Icarus bukan tentang jatuh — melainkan tentang keberanian untuk terbang tinggi dan mengejar ambisi terbesar.",
-      en: "Icarus Studio was born from the belief that every Indonesian brand deserves world-class design. Founded in 2023, we have helped dozens of businesses across industries build strong and memorable visual identities. The name Icarus isn't about falling — it's about the courage to fly high and chase your greatest ambitions.",
+      id: "Icarus Studio lahir dari keyakinan bahwa setiap brand Indonesia berhak tampil dengan desain kelas dunia. Didirikan pada awal 2025, kami telah membantu lebih dari 20 bisnis dari berbagai industri membangun identitas visual yang kuat dan berkesan. Nama Icarus bukan tentang jatuh — melainkan tentang keberanian untuk terbang tinggi dan mengejar ambisi terbesar.",
+      en: "Icarus Studio was born from the belief that every Indonesian brand deserves world-class design. Founded in early 2025, we have helped over 20 businesses across industries build strong and memorable visual identities. The name Icarus isn't about falling — it's about the courage to fly high and chase your greatest ambitions.",
     } as Bilingual,
     mission: {
       title: { id: "Misi Kami", en: "Our Mission" } as Bilingual,
@@ -484,19 +484,19 @@ export const siteConfig = {
   },
   stats: [
     {
-      value: "80+",
+      value: "50+",
       label: { id: "Proyek Selesai", en: "Projects Completed" } as Bilingual,
     },
     {
-      value: "50+",
+      value: "20+",
       label: { id: "Klien Puas", en: "Happy Clients" } as Bilingual,
     },
     {
-      value: "3+",
-      label: { id: "Tahun Pengalaman", en: "Years Experience" } as Bilingual,
+      value: "2025",
+      label: { id: "Berdiri Sejak", en: "Est. Since" } as Bilingual,
     },
     {
-      value: "15+",
+      value: "10+",
       label: { id: "Industri Dilayani", en: "Industries Served" } as Bilingual,
     },
   ],

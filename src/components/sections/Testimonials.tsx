@@ -164,7 +164,7 @@ export function Testimonials() {
           className="mt-14 grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center"
         >
           {[
-            { value: "50+", label: { id: "Klien Puas", en: "Happy Clients" } },
+            { value: "20+", label: { id: "Klien Puas", en: "Happy Clients" } },
             { value: "5.0", label: { id: "Rating Rata-rata", en: "Average Rating" } },
             { value: "100%", label: { id: "Klien Kembali Lagi", en: "Client Retention" } },
           ].map((stat) => (
