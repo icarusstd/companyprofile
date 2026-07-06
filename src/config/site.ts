@@ -502,6 +502,13 @@ export const siteConfig = {
   ],
   team: [
     {
+      id: 0,
+      name: "Sahrul Huda",
+      role: { id: "Founder & Project Manager", en: "Founder & Project Manager" } as Bilingual,
+      initials: "SH",
+      color: "#1A5F8A",
+    },
+    {
       id: 1,
       name: "Arya Pratama",
       role: { id: "Graphic Designer", en: "Graphic Designer" } as Bilingual,
