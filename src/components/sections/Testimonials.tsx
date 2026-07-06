@@ -166,7 +166,7 @@ export function Testimonials() {
           {[
             { value: "20+", label: { id: "Klien Puas", en: "Happy Clients" } },
             { value: "5.0", label: { id: "Rating Rata-rata", en: "Average Rating" } },
-            { value: "100%", label: { id: "Klien Kembali Lagi", en: "Client Retention" } },
+            { value: "90%", label: { id: "Klien Kembali Lagi", en: "Client Retention" } },
           ].map((stat) => (
             <div key={stat.value}>
               <p className="text-3xl font-bold text-[#6FC3EE] mb-1">{stat.value}</p>
