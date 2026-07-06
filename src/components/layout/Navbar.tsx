@@ -6,6 +6,15 @@ import { useLanguage } from "@/context/LanguageContext";
 import { siteConfig } from "@/config/site";
 import logoPath from "@/assets/ikon_icarus2_1781538015961.svg";
 
+type FlowKey = "branding" | "creative" | "website" | "branding-website";
+
+const ORDER_FLOW_COLORS: Record<FlowKey, { dot: string; text: string }> = {
+  branding:           { dot: "bg-[#6FC3EE]",  text: "text-[#6FC3EE]" },
+  creative:           { dot: "bg-[#A78BFA]",  text: "text-[#A78BFA]" },
+  website:            { dot: "bg-[#34D399]",  text: "text-[#34D399]" },
+  "branding-website": { dot: "bg-gradient-to-r from-[#6FC3EE] to-[#34D399]", text: "text-[#F59E0B]" },
+};
+
 const scrollTo = (id: string) => {
   const el = document.getElementById(id);
   if (el) {
@@ -19,6 +28,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [orderFlowOpen, setOrderFlowOpen] = useState(false);
+  const [mobileOrderFlowOpen, setMobileOrderFlowOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -29,6 +40,7 @@ export function Navbar() {
   const navLinks = [
     { key: "home", section: "hero" },
     { key: "services", section: "services" },
+    { key: "orderFlow", section: "order-flow" },
     { key: "portfolio", section: "portfolio" },
     { key: "pricing", section: "pricing" },
     { key: "about", section: "about" },
@@ -156,6 +168,58 @@ export function Navbar() {
                   </div>
                 );
               }
+
+              if (link.key === "orderFlow") {
+                return (
+                  <div key={link.key} className="relative">
+                    <button
+                      onMouseEnter={() => setOrderFlowOpen(true)}
+                      onMouseLeave={() => setOrderFlowOpen(false)}
+                      onClick={() => scrollTo(link.section)}
+                      className="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#6FC3EE] transition-colors"
+                      data-testid="button-nav-order-flow"
+                    >
+                      {t(siteConfig.nav.orderFlow)}
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </button>
+                    <AnimatePresence>
+                      {orderFlowOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 8 }}
+                          transition={{ duration: 0.15 }}
+                          onMouseEnter={() => setOrderFlowOpen(true)}
+                          onMouseLeave={() => setOrderFlowOpen(false)}
+                          className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-64"
+                        >
+                          <div className="bg-white dark:bg-[#1A2E42] rounded-2xl shadow-xl border border-[#6FC3EE]/20 p-3 flex flex-col gap-1">
+                            {siteConfig.orderFlowSection.tabs.map((tab) => {
+                              const c = ORDER_FLOW_COLORS[tab.key as FlowKey];
+                              return (
+                                <button
+                                  key={tab.key}
+                                  onClick={() => {
+                                    scrollTo("order-flow");
+                                    setOrderFlowOpen(false);
+                                  }}
+                                  className="flex items-center gap-3 w-full text-left px-3 py-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group"
+                                >
+                                  <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${c.dot}`} />
+                                  <span className={`text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:${c.text} transition-colors`}>
+                                    {t(tab.label)}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+
               return (
                 <button
                   key={link.key}
@@ -248,14 +312,22 @@ export function Navbar() {
                 <div key={link.key}>
                   <button
                     onClick={() => {
-                      scrollTo(link.section);
-                      setMobileOpen(false);
+                      if (link.key === "orderFlow") {
+                        setMobileOrderFlowOpen((v) => !v);
+                      } else {
+                        scrollTo(link.section);
+                        setMobileOpen(false);
+                      }
                     }}
-                    className="block w-full text-left py-2.5 px-3 rounded-lg text-gray-800 dark:text-gray-200 hover:bg-[#6FC3EE]/10 hover:text-[#6FC3EE] font-medium transition-colors"
+                    className="flex items-center justify-between w-full text-left py-2.5 px-3 rounded-lg text-gray-800 dark:text-gray-200 hover:bg-[#6FC3EE]/10 hover:text-[#6FC3EE] font-medium transition-colors"
                     data-testid={`button-mobile-nav-${link.key}`}
                   >
                     {t(siteConfig.nav[link.key])}
+                    {link.key === "orderFlow" && (
+                      <ChevronDown className={`w-4 h-4 transition-transform ${mobileOrderFlowOpen ? "rotate-180" : ""}`} />
+                    )}
                   </button>
+
                   {link.key === "services" && (
                     <div className="ml-4 pl-3 border-l border-[#6FC3EE]/30 space-y-0.5 mb-1">
                       <p className="text-xs font-semibold text-[#6FC3EE] uppercase mt-1 mb-1">Branding</p>
@@ -285,6 +357,24 @@ export function Navbar() {
                           {t(digitalMarketing.comingSoonLabel!)}
                         </span>
                       </div>
+                    </div>
+                  )}
+
+                  {link.key === "orderFlow" && mobileOrderFlowOpen && (
+                    <div className="ml-4 pl-3 border-l border-[#6FC3EE]/30 space-y-0.5 mb-1">
+                      {siteConfig.orderFlowSection.tabs.map((tab) => {
+                        const c = ORDER_FLOW_COLORS[tab.key as FlowKey];
+                        return (
+                          <button
+                            key={tab.key}
+                            onClick={() => { scrollTo("order-flow"); setMobileOpen(false); setMobileOrderFlowOpen(false); }}
+                            className="flex items-center gap-2 w-full text-left text-sm py-1.5 text-gray-600 dark:text-gray-400 hover:text-[#6FC3EE] transition-colors"
+                          >
+                            <span className={`w-2 h-2 rounded-full flex-shrink-0 ${c.dot}`} />
+                            {t(tab.label)}
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

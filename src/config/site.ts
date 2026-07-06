@@ -37,11 +37,182 @@ export const siteConfig = {
   nav: {
     home: { id: "Beranda", en: "Home" } as Bilingual,
     services: { id: "Layanan", en: "Services" } as Bilingual,
+    orderFlow: { id: "Alur Pemesanan", en: "Order Flow" } as Bilingual,
     portfolio: { id: "Portofolio", en: "Portfolio" } as Bilingual,
     pricing: { id: "Harga", en: "Pricing" } as Bilingual,
     about: { id: "Tentang Kami", en: "About Us" } as Bilingual,
     contact: { id: "Kontak", en: "Contact" } as Bilingual,
     ctaButton: { id: "Mulai Proyek", en: "Start a Project" } as Bilingual,
+  },
+
+  // ---- ALUR PEMESANAN ----
+  orderFlowSection: {
+    title: { id: "Alur Pemesanan", en: "Order Flow" } as Bilingual,
+    subtitle: {
+      id: "Proses kerja kami yang transparan dan terstruktur untuk hasil terbaik.",
+      en: "Our transparent and structured work process for the best results.",
+    } as Bilingual,
+    tabs: [
+      { key: "branding", label: { id: "Branding", en: "Branding" } as Bilingual },
+      { key: "creative", label: { id: "Creative Design", en: "Creative Design" } as Bilingual },
+      { key: "website", label: { id: "Website", en: "Website" } as Bilingual },
+      { key: "branding-website", label: { id: "Branding & Website", en: "Branding & Website" } as Bilingual },
+    ],
+    flows: {
+      branding: [
+        {
+          step: "01", tag: "STEP 01",
+          title: { id: "Diskusi & Brief", en: "Discussion & Brief" } as Bilingual,
+          desc: { id: "Memahami kebutuhan, visi, target audiens, dan nilai-nilai brand yang ingin dibangun.", en: "Understanding your needs, vision, target audience, and brand values to be built." } as Bilingual,
+        },
+        {
+          step: "02", tag: "STEP 02",
+          title: { id: "Pengumpulan Referensi", en: "Reference Gathering" } as Bilingual,
+          desc: { id: "Mengumpulkan inspirasi visual, referensi brand, dan menyusun mood board kreatif.", en: "Collecting visual inspirations, brand references, and building a creative mood board." } as Bilingual,
+        },
+        {
+          step: "03", tag: "STEP 03",
+          title: { id: "Rincian Biaya", en: "Cost Estimation" } as Bilingual,
+          desc: { id: "Estimasi biaya, waktu pengerjaan, serta konfirmasi dan pembayaran DP 50%.", en: "Cost estimation, timeline, and confirmation plus 50% down payment." } as Bilingual,
+        },
+        {
+          step: "04", tag: "STEP 04",
+          title: { id: "Proses Desain", en: "Design Process" } as Bilingual,
+          desc: { id: "Pengerjaan logo, identitas visual, dan brand guidelines sesuai brief yang disepakati.", en: "Creating logo, visual identity, and brand guidelines based on the agreed brief." } as Bilingual,
+        },
+        {
+          step: "05", tag: "STEP 05",
+          title: { id: "Revisi", en: "Revision" } as Bilingual,
+          desc: { id: "Klien melakukan review dan kami melakukan penyempurnaan, maksimal 3x revisi.", en: "Client reviews and we refine, with a maximum of 3 revision rounds." } as Bilingual,
+        },
+        {
+          step: "06", tag: "FINAL",
+          title: { id: "Pelunasan & Serah Terima", en: "Final Payment & Handover" } as Bilingual,
+          desc: { id: "Pelunasan sisa biaya dan penyerahan seluruh file final beserta panduan penggunaan.", en: "Remaining payment and delivery of all final files with usage guidelines." } as Bilingual,
+        },
+      ],
+      creative: [
+        {
+          step: "01", tag: "STEP 01",
+          title: { id: "Diskusi & Brief", en: "Discussion & Brief" } as Bilingual,
+          desc: { id: "Memahami kebutuhan desain, tujuan komunikasi, dan target audiens.", en: "Understanding design needs, communication goals, and target audience." } as Bilingual,
+        },
+        {
+          step: "02", tag: "STEP 02",
+          title: { id: "Konsep Kreatif", en: "Creative Concept" } as Bilingual,
+          desc: { id: "Menyusun konsep visual, moodboard, dan arah desain yang akan dikerjakan.", en: "Building the visual concept, mood board, and design direction to pursue." } as Bilingual,
+        },
+        {
+          step: "03", tag: "STEP 03",
+          title: { id: "Rincian Biaya", en: "Cost Estimation" } as Bilingual,
+          desc: { id: "Estimasi biaya, timeline pengerjaan, serta konfirmasi dan pembayaran DP 50%.", en: "Cost estimation, timeline, and confirmation plus 50% down payment." } as Bilingual,
+        },
+        {
+          step: "04", tag: "STEP 04",
+          title: { id: "Proses Desain", en: "Design Process" } as Bilingual,
+          desc: { id: "Pengerjaan desain — social media, marketing material, atau packaging sesuai kebutuhan.", en: "Creating designs — social media, marketing material, or packaging as needed." } as Bilingual,
+        },
+        {
+          step: "05", tag: "STEP 05",
+          title: { id: "Revisi", en: "Revision" } as Bilingual,
+          desc: { id: "Klien melakukan review dan kami melakukan penyempurnaan, maksimal 3x revisi.", en: "Client reviews and we refine, with a maximum of 3 revision rounds." } as Bilingual,
+        },
+        {
+          step: "06", tag: "FINAL",
+          title: { id: "Serah Terima File", en: "File Handover" } as Bilingual,
+          desc: { id: "Pelunasan sisa biaya dan penyerahan seluruh file desain siap pakai.", en: "Final payment and delivery of all ready-to-use design files." } as Bilingual,
+        },
+      ],
+      website: [
+        {
+          step: "01", tag: "STEP 01",
+          title: { id: "Diskusi & Brief", en: "Discussion & Brief" } as Bilingual,
+          desc: { id: "Memahami kebutuhan, tujuan, target audiens, serta konsep website yang akan dikembangkan.", en: "Understanding needs, goals, target audience, and the website concept to be developed." } as Bilingual,
+        },
+        {
+          step: "02", tag: "STEP 02",
+          title: { id: "Pengumpulan Aset", en: "Asset Gathering" } as Bilingual,
+          desc: { id: "Klien mengirimkan seluruh materi: logo, foto, video, teks, dan identitas brand untuk kebutuhan isi website.", en: "Client submits all materials: logo, photos, videos, texts, and brand identity for the website." } as Bilingual,
+        },
+        {
+          step: "03", tag: "STEP 03",
+          title: { id: "Rincian Biaya / RAB", en: "Cost Breakdown / RAB" } as Bilingual,
+          desc: { id: "Rincian pekerjaan, estimasi biaya, waktu pengerjaan serta konfirmasi dan pembayaran DP 50%.", en: "Work breakdown, cost estimation, timeline, and confirmation plus 50% down payment." } as Bilingual,
+        },
+        {
+          step: "04", tag: "STEP 04",
+          title: { id: "Pengerjaan", en: "Development" } as Bilingual,
+          desc: { id: "Proses desain, pengembangan website, integrasi fitur, serta pengujian awal sesuai kesepakatan.", en: "Design process, website development, feature integration, and initial testing per agreement." } as Bilingual,
+        },
+        {
+          step: "05", tag: "STEP 05",
+          title: { id: "Revisi", en: "Revision" } as Bilingual,
+          desc: { id: "Klien melakukan review, kemudian kami melakukan penyempurnaan — revisi maksimal 5x berdasarkan masukan.", en: "Client reviews, then we refine — maximum 5 revisions based on feedback." } as Bilingual,
+        },
+        {
+          step: "06", tag: "STEP 06",
+          title: { id: "Pelunasan", en: "Final Payment" } as Bilingual,
+          desc: { id: "Pembayaran sisa biaya project setelah seluruh pekerjaan selesai dan telah mendapatkan persetujuan.", en: "Remaining project payment after all work is complete and approved." } as Bilingual,
+        },
+        {
+          step: "07", tag: "FINAL",
+          title: { id: "Publikasi & Serah Terima", en: "Publication & Handover" } as Bilingual,
+          desc: { id: "Website dipublikasikan ke domain, seluruh akses dan file diserahkan kepada klien beserta panduan penggunaan.", en: "Website published to domain, all access and files handed over with a usage guide." } as Bilingual,
+        },
+        {
+          step: "08", tag: "PASCA-PROJECT",
+          title: { id: "Garansi & Support", en: "Warranty & Support" } as Bilingual,
+          desc: { id: "Masa garansi serta dukungan teknis untuk membantu perbaikan bug, konsultasi, dan pendampingan setelah website aktif.", en: "Warranty period and technical support for bug fixes, consultation, and guidance after launch." } as Bilingual,
+        },
+      ],
+      "branding-website": [
+        {
+          step: "01", tag: "STEP 01",
+          title: { id: "Diskusi & Brief", en: "Discussion & Brief" } as Bilingual,
+          desc: { id: "Memahami kebutuhan branding dan website secara menyeluruh — tujuan, audiens, dan identitas brand.", en: "Understanding branding and website needs holistically — goals, audience, and brand identity." } as Bilingual,
+        },
+        {
+          step: "02", tag: "STEP 02",
+          title: { id: "Pengumpulan Aset & Referensi", en: "Asset & Reference Gathering" } as Bilingual,
+          desc: { id: "Mengumpulkan referensi visual brand, materi konten, foto, dan seluruh aset yang dibutuhkan.", en: "Collecting brand visual references, content materials, photos, and all required assets." } as Bilingual,
+        },
+        {
+          step: "03", tag: "STEP 03",
+          title: { id: "Rincian Biaya / RAB", en: "Cost Breakdown / RAB" } as Bilingual,
+          desc: { id: "Estimasi biaya untuk branding dan website, timeline pengerjaan, serta pembayaran DP 50%.", en: "Cost estimation for branding and website, timeline, and 50% down payment." } as Bilingual,
+        },
+        {
+          step: "04", tag: "STEP 04",
+          title: { id: "Proses Branding", en: "Branding Process" } as Bilingual,
+          desc: { id: "Pengerjaan logo, identitas visual, brand guidelines, dan seluruh elemen branding yang disepakati.", en: "Creating logo, visual identity, brand guidelines, and all agreed branding elements." } as Bilingual,
+        },
+        {
+          step: "05", tag: "STEP 05",
+          title: { id: "Proses Website", en: "Website Development" } as Bilingual,
+          desc: { id: "Pengembangan website menggunakan aset branding yang telah selesai — desain, development, dan integrasi fitur.", en: "Website development using completed branding assets — design, development, and feature integration." } as Bilingual,
+        },
+        {
+          step: "06", tag: "STEP 06",
+          title: { id: "Revisi", en: "Revision" } as Bilingual,
+          desc: { id: "Review menyeluruh untuk branding dan website, penyempurnaan berdasarkan feedback klien.", en: "Comprehensive review for branding and website, refinements based on client feedback." } as Bilingual,
+        },
+        {
+          step: "07", tag: "STEP 07",
+          title: { id: "Pelunasan", en: "Final Payment" } as Bilingual,
+          desc: { id: "Pembayaran sisa biaya setelah seluruh pekerjaan branding dan website selesai dan disetujui.", en: "Remaining payment after all branding and website work is complete and approved." } as Bilingual,
+        },
+        {
+          step: "08", tag: "FINAL",
+          title: { id: "Publikasi & Serah Terima", en: "Publication & Handover" } as Bilingual,
+          desc: { id: "Website dipublikasikan, semua file branding dan akses diserahkan lengkap beserta panduan penggunaan.", en: "Website published, all branding files and access handed over with full usage guidelines." } as Bilingual,
+        },
+        {
+          step: "09", tag: "PASCA-PROJECT",
+          title: { id: "Garansi & Support", en: "Warranty & Support" } as Bilingual,
+          desc: { id: "Garansi teknis website dan dukungan konsultasi brand untuk memastikan semuanya berjalan optimal.", en: "Website technical warranty and brand consultation support to ensure everything runs optimally." } as Bilingual,
+        },
+      ],
+    },
   },
 
   // ---- LAYANAN (SERVICES) ----
